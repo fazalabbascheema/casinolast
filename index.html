@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Demo Casino — NOT REAL MONEY</title>
+<style>
+:root {
+  --bg: #071017;
+  --card: #0f1720;
+  --muted: #9aa6b2;
+  --accent: gold;
+  --accent-2: #ffb86b;
+  --glass: rgba(255, 255, 255, 0.03);
+  --success: #2ecc71;
+  --danger: #ff6b6b;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #e6eef6;
+  background: linear-gradient(180deg, #04111a 0%, #071017 100%);
+  min-height: 100vh;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #071017;
+}
+h1 {
+  font-size: 18px;
+  margin: 0;
+}
+.badge {
+  background: #2a3136;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+main {
+  padding: 22px;
+  max-width: 1100px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 18px;
+}
+.panel {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.banner {
+  background: linear-gradient(90deg, #232a2e, rgba(255, 255, 255, 0.02));
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: center;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: var(--glass);
+  color: #eaf3ff;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+button {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #071017;
+}
+.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.coins {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.game-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.02));
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+.game-title {
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+.log {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 8px;
+  border-radius: 8px;
+  margin-top: 8px;
+  color: var(--muted);
+  height: 90px;
+  overflow: auto;
+  font-size: 13px;
+}
+.footer-note {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 12px;
+}
+/* Crash bar */
+.crash-bar {
+  height: 110px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 6px;
+}
+.crash-col {
+  flex: 1;
+  background: linear-gradient(180deg, #0b2730, #04151a);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px;
+  color: #9fbcd0;
+  font-weight: 700;
+}
+.winner {
+  color: var(--success);
+}
+.loser {
+  color: var(--danger);
+}
+/* responsive */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">DC</div>
+    <div>
+      <h1>Demo Casino</h1>
+      <div class="small">DEMO — NOT REAL MONEY • For learning & UX only</div>
+    </div>
+  </div>
+  <div class="badge">Balance: <span class="coins" id="coinsDisplay">0</span></div>
+</header>
+<main>
+  <!-- Left column: referral / account / lottery -->
+  <section class="panel" id="leftPanel">
+    <div class="banner">DEMO • NO REAL FUNDS • CLIENT-SIDE ONLY</div>
+    <div id="refBox">
+      <label>Referral code (6 digits)</label>
+      <div class="row">
+        <input type="text" id="refCode" maxlength="6" placeholder="Enter code or skip" />
+        <button id="applyRefBtn">Apply</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="ghost" id="skipBtn">Skip — Create account with 400 coins</button>
+        <div style="flex:1"></div>
+      </div>
+      <div id="refMsg" class="small" style="margin-top:8px"></div>
+    </div>
+    <hr style="margin:12px 0;border-color:rgba(255,255,255,0.03)" />
+    <div>
+      <h3 style="margin:0">Lottery</h3>
+      <div class="small">Buy timed ticket — draws simulated in this browser</div>
+
+      <div style="margin-top:10px" class="game-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>1 Hour</strong><div class="small">Fast draw</div></div>
+          <div><strong>200</strong> coins</div>
+        </div>
+        <div style="margin-top:8px" class="row">
+          <input id="lotNum1" type="number" placeholder="Optional 6-digit" min="0" style="flex:1" />
+          <button onclick="buyLottery(3600,200)">Buy</button>
+        </div>
+      </div>
+
+      <div style="margin-top:10px" class="game-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>1 Day</strong><div class="small">Daily draw</div></div>
+          <div><strong>400</strong> coins</div>
+        </div>
+        <div style="margin-top:8px" class="row">
+          <input id="lotNum2" type="number" placeholder="Optional 6-digit" min="0" style="flex:1" />
+          <button onclick="buyLottery(86400,400)">Buy</button
